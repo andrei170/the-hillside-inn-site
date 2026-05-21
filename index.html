@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Hillside Inn | Historic Waterfront Luxury Hotel | Ephraim, Door County</title>
+  <meta property="og:title" content="The Hillside Inn | Historic Waterfront Luxury Hotel | Ephraim, Door County">
+  <meta property="og:description" content="The Hillside Inn. An 1896 National Register waterfront property in Ephraim, Door County, Wisconsin. Five named luxury suites and two private cottages on Eagle Harbor. Owner-operated by Diane Taillon.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://andrei170.github.io/the-hillside-inn-site/">
+  <meta property="og:image" content="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-Ephraim.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-Ephraim.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230f172a'/><text x='32' y='44' font-size='38' font-family='Georgia,serif' fill='%23ffffff' text-anchor='middle'>T</text></svg>">
+
 <meta name="description" content="The Hillside Inn. An 1896 National Register waterfront property in Ephraim, Door County, Wisconsin. Five named luxury suites and two private cottages on Eagle Harbor. Owner-operated by Diane Taillon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,6 +55,7 @@ body {
   color: var(--ink);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 img { max-width: 100%; display: block; }
 a { color: var(--rust); text-decoration: none; }
@@ -105,10 +115,10 @@ a:hover { text-decoration: underline; }
 }
 .nav__book:hover { background: var(--bay-deep) !important; }
 
-/* ===================== HERO ===================== */
+/* ===================== HERO - KEN BURNS ===================== */
 .hero {
   position: relative;
-  height: 100vh; min-height: 600px; max-height: 960px;
+  height: 100vh; min-height: 600px;
   overflow: hidden;
   display: flex; align-items: flex-end;
 }
@@ -116,23 +126,23 @@ a:hover { text-decoration: underline; }
   position: absolute; inset: 0;
   background-image: url('https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-Ephraim.jpg');
   background-size: cover; background-position: center 40%;
-  transform: scale(1.04);
-  transition: transform 8s var(--ease);
+  will-change: transform;
 }
+/* scrim */
 .hero__bg::after {
   content: '';
   position: absolute; inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(30,24,16,.10) 0%,
-    rgba(30,24,16,.08) 40%,
-    rgba(30,24,16,.62) 75%,
-    rgba(30,24,16,.82) 100%
+    rgba(30,24,16,.12) 0%,
+    rgba(30,24,16,.08) 35%,
+    rgba(30,24,16,.62) 72%,
+    rgba(30,24,16,.85) 100%
   );
 }
 .hero__content {
   position: relative; z-index: 2;
-  width: 100%; padding: 0 0 72px;
+  width: 100%; padding: 0 0 80px;
 }
 .hero__eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
@@ -149,18 +159,18 @@ a:hover { text-decoration: underline; }
 }
 .hero h1 {
   font-family: var(--serif);
-  font-size: clamp(42px, 6vw, 78px);
-  font-weight: 400; line-height: 1.08;
+  font-size: clamp(42px, 6vw, 80px);
+  font-weight: 400; line-height: 1.06;
   color: var(--white);
   letter-spacing: -.5px;
-  max-width: 760px;
-  margin-bottom: 22px;
+  max-width: 780px;
+  margin-bottom: 24px;
 }
 .hero h1 em { color: var(--gold-pale); font-style: italic; }
 .hero__sub {
-  font-size: 16px; color: rgba(255,255,255,.80);
+  font-size: 17px; color: rgba(255,255,255,.82);
   font-weight: 300; letter-spacing: .3px;
-  max-width: 520px; margin-bottom: 40px;
+  max-width: 520px; margin-bottom: 42px;
   line-height: 1.75;
 }
 .hero__cta {
@@ -170,7 +180,7 @@ a:hover { text-decoration: underline; }
   font-family: var(--sans);
   font-size: 11px; font-weight: 600;
   text-transform: uppercase; letter-spacing: 2.5px;
-  padding: 16px 34px;
+  padding: 18px 38px;
   text-decoration: none !important;
   transition: background .22s var(--ease), transform .22s var(--ease);
 }
@@ -189,6 +199,17 @@ a:hover { text-decoration: underline; }
   content: '';
   display: block; width: 1px; height: 40px;
   background: rgba(255,255,255,.35);
+}
+
+/* Ken-Burns animation - motion-safe only */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__bg {
+    animation: ken-burns 14s ease-out forwards;
+  }
+  @keyframes ken-burns {
+    from { transform: scale(1.08) translateX(0); }
+    to   { transform: scale(1.0)  translateX(-1%); }
+  }
 }
 
 /* ===================== AWARD BAND ===================== */
@@ -308,10 +329,56 @@ section.alt { background: var(--sand); }
   margin-top: 11px;
 }
 
+/* ===================== PHOTO BAND (full-bleed) ===================== */
+.photo-band {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  height: 68vh;
+  min-height: 400px;
+  overflow: hidden;
+}
+.photo-band img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  display: block;
+}
+.photo-band__scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(28,48,63,.04) 0%,
+    rgba(28,48,63,.45) 100%
+  );
+  display: flex; align-items: flex-end; justify-content: flex-start;
+  padding: 36px 52px;
+}
+.photo-band__caption {
+  font-family: var(--serif);
+  font-size: 15px; font-style: italic; font-weight: 300;
+  color: rgba(255,255,255,.85);
+  letter-spacing: .3px;
+  border-left: 2px solid var(--gold);
+  padding-left: 16px;
+  line-height: 1.5;
+}
+.photo-band__caption strong {
+  display: block;
+  font-style: normal; font-weight: 500;
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--gold-pale);
+  margin-bottom: 4px;
+}
+
 /* ===================== ROOMS ===================== */
 .rooms {
   background: var(--bay-deep);
-  padding: 96px 0;
+  padding: 96px 0 0;
 }
 .rooms .section-label { color: var(--gold-pale); }
 .rooms .section-label::before { background: var(--gold-pale); }
@@ -321,63 +388,94 @@ section.alt { background: var(--sand); }
 .rooms__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
+  gap: 3px;
 }
+
+/* taller suite cards */
 .room-card {
   position: relative; overflow: hidden;
-  aspect-ratio: 3/4;
+  aspect-ratio: 2/3;
   cursor: pointer;
 }
 .room-card img {
   width: 100%; height: 100%;
   object-fit: cover;
-  transition: transform .6s var(--ease);
+  transition: transform .65s var(--ease);
 }
-.room-card:hover img { transform: scale(1.06); }
+.room-card:hover img { transform: scale(1.07); }
 .room-card__overlay {
   position: absolute; inset: 0;
   background: linear-gradient(
     to bottom,
-    transparent 40%,
-    rgba(28,48,63,.88) 100%
+    transparent 38%,
+    rgba(28,48,63,.92) 100%
   );
   display: flex; flex-direction: column;
   justify-content: flex-end;
-  padding: 28px 24px;
+  padding: 32px 26px;
   transition: background .3s var(--ease);
 }
 .room-card:hover .room-card__overlay {
   background: linear-gradient(
     to bottom,
-    rgba(28,48,63,.20) 0%,
-    rgba(28,48,63,.92) 100%
+    rgba(28,48,63,.18) 0%,
+    rgba(28,48,63,.94) 100%
   );
 }
 .room-card__type {
   font-size: 9px; font-weight: 600;
   text-transform: uppercase; letter-spacing: 2.5px;
-  color: var(--gold-pale); margin-bottom: 6px;
+  color: var(--gold-pale); margin-bottom: 7px;
 }
 .room-card__name {
   font-family: var(--serif);
-  font-size: 24px; font-weight: 400;
+  font-size: 26px; font-weight: 400;
   color: var(--white); line-height: 1.15;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 .room-card__detail {
-  font-size: 12px; color: rgba(232,239,245,.65);
-  opacity: 0; transform: translateY(6px);
+  font-size: 13px; color: rgba(232,239,245,.70);
+  opacity: 0; transform: translateY(8px);
   transition: opacity .3s var(--ease), transform .3s var(--ease);
   font-weight: 300; letter-spacing: .3px;
+  line-height: 1.6;
 }
 .room-card:hover .room-card__detail {
   opacity: 1; transform: translateY(0);
 }
 
+/* suite sub-gallery strip */
+.suite-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  margin-top: 3px;
+}
+.suite-strip__thumb {
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  cursor: pointer;
+  position: relative;
+}
+.suite-strip__thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .5s var(--ease);
+}
+.suite-strip__thumb:hover img { transform: scale(1.06); }
+.suite-strip__label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(28,48,63,.80));
+  padding: 18px 14px 10px;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(232,239,245,.80);
+}
+
 /* cottage row */
 .cottages__row {
   display: grid; grid-template-columns: 1fr 1fr;
-  gap: 2px; margin-top: 2px;
+  gap: 3px; margin-top: 3px;
 }
 .cottage-card {
   position: relative; overflow: hidden;
@@ -394,7 +492,7 @@ section.alt { background: var(--sand); }
   position: absolute; inset: 0;
   background: linear-gradient(
     to right,
-    rgba(28,48,63,.82) 0%,
+    rgba(28,48,63,.84) 0%,
     transparent 60%
   );
   display: flex; flex-direction: column;
@@ -408,7 +506,7 @@ section.alt { background: var(--sand); }
 }
 .cottage-card__name {
   font-family: var(--serif);
-  font-size: 36px; font-weight: 400;
+  font-size: 38px; font-weight: 400;
   color: var(--white); line-height: 1.1;
   margin-bottom: 8px;
 }
@@ -418,15 +516,32 @@ section.alt { background: var(--sand); }
   color: rgba(232,239,245,.75);
 }
 
+/* rooms CTA footer */
+.rooms__book-footer {
+  background: var(--bay);
+  padding: 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; flex-wrap: wrap;
+  margin-top: 3px;
+}
+.rooms__book-footer p {
+  font-family: var(--serif);
+  font-size: 20px; font-weight: 400;
+  color: var(--white);
+}
+.rooms__book-footer p em {
+  color: var(--gold-pale); font-style: italic;
+}
+
 /* ===================== PROPERTY ===================== */
 .property__mosaic {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  grid-template-rows: 280px 280px;
+  grid-template-rows: 320px 320px;
   gap: 4px;
   margin-bottom: 72px;
 }
-.mosaic-cell { overflow: hidden; }
+.mosaic-cell { overflow: hidden; cursor: pointer; }
 .mosaic-cell img {
   width: 100%; height: 100%;
   object-fit: cover;
@@ -464,6 +579,56 @@ section.alt { background: var(--sand); }
 .amenity__desc {
   font-size: 12px; color: var(--ink-2);
   line-height: 1.65;
+}
+
+/* ===================== LIGHTBOX ===================== */
+.lightbox {
+  display: none;
+  position: fixed; inset: 0; z-index: 9000;
+  background: rgba(14,20,26,.94);
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.lightbox.open { display: flex; }
+.lightbox__img {
+  max-width: 90vw; max-height: 88vh;
+  object-fit: contain;
+  box-shadow: 0 32px 80px rgba(0,0,0,.6);
+}
+.lightbox__caption {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  font-family: var(--serif);
+  font-size: 14px; font-style: italic;
+  color: rgba(232,239,245,.70);
+  text-align: center;
+  pointer-events: none;
+}
+.lightbox__close {
+  position: fixed; top: 20px; right: 24px;
+  font-size: 28px; line-height: 1;
+  color: rgba(232,239,245,.70);
+  cursor: pointer; background: none; border: none;
+  font-family: var(--sans);
+  transition: color .2s;
+}
+.lightbox__close:hover { color: var(--white); }
+.lightbox__prev,
+.lightbox__next {
+  position: fixed; top: 50%; transform: translateY(-50%);
+  background: rgba(28,48,63,.60);
+  border: 1px solid rgba(181,137,77,.30);
+  color: var(--gold-pale);
+  font-size: 22px; line-height: 1;
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.lightbox__prev { left: 16px; }
+.lightbox__next { right: 16px; }
+.lightbox__prev:hover, .lightbox__next:hover {
+  background: rgba(28,48,63,.88);
+  border-color: var(--gold);
 }
 
 /* ===================== HISTORY ===================== */
@@ -667,8 +832,8 @@ section.alt { background: var(--sand); }
 }
 .cta-band__bg {
   position: relative;
-  min-height: 480px;
-  background-image: url('https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2023/11/Hillside-Waterfront-Hotel-Aerial-370x205.jpg');
+  min-height: 520px;
+  background-image: url('https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-Lawn-Chairs.jpg');
   background-size: cover; background-position: center;
   display: flex; align-items: center;
 }
@@ -677,7 +842,7 @@ section.alt { background: var(--sand); }
   position: absolute; inset: 0;
   background: linear-gradient(
     135deg,
-    rgba(28,48,63,.88) 0%,
+    rgba(28,48,63,.90) 0%,
     rgba(28,48,63,.60) 100%
   );
 }
@@ -768,9 +933,6 @@ footer {
   .reveal--delay-2 { transition-delay: .24s; }
   .reveal--delay-3 { transition-delay: .36s; }
   .reveal--delay-4 { transition-delay: .48s; }
-
-  .hero__bg { animation: hero-zoom 10s ease-out forwards; }
-  @keyframes hero-zoom { from { transform: scale(1.06); } to { transform: scale(1.0); } }
 }
 
 /* ===================== RESPONSIVE ===================== */
@@ -781,10 +943,12 @@ footer {
   .location__grid { grid-template-columns: 1fr; gap: 48px; }
   .intro__photo { max-width: 440px; }
   .rooms__grid { grid-template-columns: repeat(2, 1fr); }
+  .suite-strip { grid-template-columns: repeat(2, 1fr); }
   .amenities__grid { grid-template-columns: repeat(2, 1fr); }
-  .property__mosaic { grid-template-rows: 220px 220px; }
+  .property__mosaic { grid-template-rows: 260px 260px; }
   .owner__photo-wrap { max-width: 400px; }
   .history__photos img:nth-child(n+3) { display: none; }
+  .photo-band { height: 55vh; }
 }
 @media (max-width: 768px) {
   section { padding: 72px 0; }
@@ -792,7 +956,7 @@ footer {
   .hero h1 { font-size: 36px; }
   .hero__content { padding: 0 0 52px; }
   .nav { display: none; }
-  .rooms__grid { grid-template-columns: 1fr; gap: 2px; }
+  .rooms__grid { grid-template-columns: 1fr; gap: 3px; }
   .cottages__row { grid-template-columns: 1fr; }
   .cottage-card { aspect-ratio: 4/3; }
   .proof__grid { grid-template-columns: 1fr; gap: 2px; }
@@ -800,17 +964,28 @@ footer {
   .cta-band__actions { flex-direction: column; align-items: flex-start; }
   .property__mosaic {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 180px 180px 180px;
+    grid-template-rows: 200px 200px 200px;
   }
   .mosaic-cell--tall { grid-row: span 1; }
   .amenities__grid { grid-template-columns: 1fr 1fr; }
   .footer__bottom { flex-direction: column; gap: 8px; }
+  .suite-strip { grid-template-columns: 1fr; }
+  .rooms__book-footer { flex-direction: column; align-items: flex-start; }
+  .photo-band { height: 46vh; min-height: 300px; }
+  .photo-band__scrim { padding: 24px 24px; }
+  .lightbox__prev { left: 6px; }
+  .lightbox__next { right: 6px; }
 }
 @media (max-width: 480px) {
   .hero h1 { font-size: 30px; }
   .hero__cta { padding: 14px 24px; }
   .intro__badge { bottom: -14px; left: -8px; padding: 16px 20px; }
   .amenities__grid { grid-template-columns: 1fr; }
+  .property__mosaic {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .property__mosaic .mosaic-cell { aspect-ratio: 4/3; }
 }
 </style>
 </head>
@@ -835,9 +1010,9 @@ footer {
   </div>
 </header>
 
-<!-- ===================== HERO ===================== -->
+<!-- ===================== HERO - KEN BURNS ===================== -->
 <section class="hero" id="top" aria-label="Hillside Inn waterfront, Ephraim, Door County">
-  <div class="hero__bg" role="img" aria-label="Aerial view of The Hillside Inn on Eagle Harbor, Ephraim"></div>
+  <div class="hero__bg" role="img" aria-label="The Hillside Inn on Eagle Harbor, Ephraim, Door County - aerial view at sunset"></div>
   <div class="hero__content">
     <div class="wrap">
       <p class="hero__eyebrow">Est. 1866 &middot; National Register of Historic Places</p>
@@ -910,8 +1085,23 @@ footer {
   </div>
 </section>
 
+<!-- ===================== PHOTO BAND 1 - Porch & Bay ===================== -->
+<div class="photo-band" aria-hidden="true">
+  <img
+    src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-Porch.jpg"
+    alt="Wrap-around porch at The Hillside Inn with Eagle Harbor views"
+    loading="lazy"
+  >
+  <div class="photo-band__scrim">
+    <div class="photo-band__caption">
+      <strong>The Grounds</strong>
+      A wrap-around porch, chairs at the water's edge, and gardens in full bloom
+    </div>
+  </div>
+</div>
+
 <!-- ===================== ROOMS ===================== -->
-<section class="rooms" id="stay" aria-labelledby="rooms-heading">
+<section class="rooms" id="stay" aria-labelledby="rooms-heading" style="padding-bottom:0">
   <div class="wrap">
     <p class="section-label">Rooms &amp; Cottages</p>
     <h2 class="section-title" id="rooms-heading" style="color:var(--white)">Five suites. Two cottages.<br><em style="color:var(--gold-pale)">All on the water.</em></h2>
@@ -919,25 +1109,27 @@ footer {
       Each suite carries a botanical name drawn from the Door County landscape. Private balconies, spa baths, bay views, and the quiet of a ten-room property that never feels like a hotel.
     </p>
   </div>
+
+  <!-- Suite cards - taller aspect ratio 2:3 -->
   <div class="wrap" style="padding:0 32px">
     <div class="rooms__grid">
-      <div class="room-card reveal">
+      <div class="room-card reveal" data-lb="0">
         <img
           src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/04/Hillside-Waterfront-Hotel-Door-County-Forget-Me-Not-Suite.jpg"
           alt="Forget-Me-Not Suite at The Hillside Inn"
-          loading="lazy" width="400" height="533"
+          loading="lazy" width="400" height="600"
         >
         <div class="room-card__overlay">
           <p class="room-card__type">Luxury Suite</p>
           <h3 class="room-card__name">Forget-Me-Not</h3>
-          <p class="room-card__detail">Named for the Door County wildflower, with bay views and refined finishes.</p>
+          <p class="room-card__detail">Named for the Door County wildflower - bay views and refined finishes throughout.</p>
         </div>
       </div>
-      <div class="room-card reveal reveal--delay-1">
+      <div class="room-card reveal reveal--delay-1" data-lb="1">
         <img
           src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2025/09/Hillside-Waterfront-Hotel-Marigold-2025.jpg"
-          alt="Marigold Suite interior at The Hillside Inn"
-          loading="lazy" width="400" height="533"
+          alt="Marigold Suite interior at The Hillside Inn - 2025"
+          loading="lazy" width="400" height="600"
         >
         <div class="room-card__overlay">
           <p class="room-card__type">Luxury Suite</p>
@@ -945,11 +1137,11 @@ footer {
           <p class="room-card__detail">Porch views south over the water. Updated 2025 with new soft furnishings.</p>
         </div>
       </div>
-      <div class="room-card reveal reveal--delay-2">
+      <div class="room-card reveal reveal--delay-2" data-lb="2">
         <img
           src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/12/Hillside-Waterfront-Hotel-Day-Lily-View.jpg"
           alt="Day Lily Suite bay view, The Hillside Inn"
-          loading="lazy" width="400" height="533"
+          loading="lazy" width="400" height="600"
         >
         <div class="room-card__overlay">
           <p class="room-card__type">Luxury Suite</p>
@@ -957,11 +1149,11 @@ footer {
           <p class="room-card__detail">Private balcony with an unobstructed view of Eagle Harbor.</p>
         </div>
       </div>
-      <div class="room-card reveal reveal--delay-1">
+      <div class="room-card reveal reveal--delay-1" data-lb="3">
         <img
           src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/12/Hillside-Waterfront-Hotel-Door-County-Mayflower-Suite-Balcony.jpg"
-          alt="Mayflower Suite balcony overlooking the bay"
-          loading="lazy" width="400" height="533"
+          alt="Mayflower Suite balcony overlooking the bay at The Hillside Inn"
+          loading="lazy" width="400" height="600"
         >
         <div class="room-card__overlay">
           <p class="room-card__type">Luxury Suite</p>
@@ -969,11 +1161,11 @@ footer {
           <p class="room-card__detail">Balcony suite with window seat and panoramic water views.</p>
         </div>
       </div>
-      <div class="room-card reveal reveal--delay-2">
+      <div class="room-card reveal reveal--delay-2" data-lb="4">
         <img
           src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/03/Hillside-Waterfront-Hotel-Door-County-Trillium-Final.jpg"
           alt="Trillium Suite at The Hillside Inn"
-          loading="lazy" width="400" height="533"
+          loading="lazy" width="400" height="600"
         >
         <div class="room-card__overlay">
           <p class="room-card__type">Luxury Suite</p>
@@ -981,16 +1173,75 @@ footer {
           <p class="room-card__detail">Spa bath and classic Ephraim-waterfront character throughout.</p>
         </div>
       </div>
-      <div class="room-card reveal reveal--delay-3" style="display:flex;align-items:center;justify-content:center;background:var(--bay);aspect-ratio:3/4;">
-        <div style="text-align:center;padding:32px">
-          <div style="font-family:var(--serif);font-size:48px;font-weight:300;color:var(--gold-pale);margin-bottom:10px">7</div>
-          <div style="font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:rgba(232,239,245,.65);margin-bottom:24px">Rooms Total</div>
-          <a href="https://hillsideofdoorcounty.com" target="_blank" rel="noopener" style="display:inline-block;background:var(--gold);color:var(--ink);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:12px 22px;text-decoration:none">Book a Room</a>
+      <div class="room-card reveal reveal--delay-3" data-lb="5">
+        <img
+          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-Best-Hotel-Rooms.jpg"
+          alt="Interior view of a luxury suite at The Hillside Inn"
+          loading="lazy" width="400" height="600"
+        >
+        <div class="room-card__overlay">
+          <p class="room-card__type">Luxury Suite</p>
+          <h3 class="room-card__name">Suite Details</h3>
+          <p class="room-card__detail">Spa-quality baths, plush robes, and bay-facing windows in every room.</p>
         </div>
       </div>
     </div>
+
+    <!-- Suite interior sub-gallery strip -->
+    <div class="suite-strip">
+      <div class="suite-strip__thumb" data-lb="6">
+        <img
+          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-Forget-Me-Not-Bed.jpg"
+          alt="Forget-Me-Not Suite bed at The Hillside Inn"
+          loading="lazy"
+        >
+        <div class="suite-strip__label">Forget-Me-Not</div>
+      </div>
+      <div class="suite-strip__thumb" data-lb="7">
+        <img
+          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2025/09/Hillside-Waterfront-Hotel-Marigold-Bath-2025.jpg"
+          alt="Marigold Suite bathroom - 2025 renovation"
+          loading="lazy"
+        >
+        <div class="suite-strip__label">Marigold Bath 2025</div>
+      </div>
+      <div class="suite-strip__thumb" data-lb="8">
+        <img
+          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2025/09/Hillside-Waterfront-Hotel-Marigold-Porch-2025.jpg"
+          alt="Marigold Suite porch view - 2025"
+          loading="lazy"
+        >
+        <div class="suite-strip__label">Marigold Porch</div>
+      </div>
+      <div class="suite-strip__thumb" data-lb="9">
+        <img
+          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-Day-Lily-Bath-1024x842.jpg"
+          alt="Day Lily Suite bathroom at The Hillside Inn"
+          loading="lazy"
+        >
+        <div class="suite-strip__label">Day Lily Bath</div>
+      </div>
+      <div class="suite-strip__thumb" data-lb="10">
+        <img
+          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2025/09/Hillside-Waterfront-Hotel-Mayflower-Window-Seat-2025.jpg"
+          alt="Mayflower Suite window seat - 2025"
+          loading="lazy"
+        >
+        <div class="suite-strip__label">Mayflower Window Seat</div>
+      </div>
+      <div class="suite-strip__thumb" data-lb="11">
+        <img
+          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/03/Hillside-Waterfront-Hotel-Door-County-Trillium-Spa-Bath.jpg"
+          alt="Trillium Suite spa bathroom at The Hillside Inn"
+          loading="lazy"
+        >
+        <div class="suite-strip__label">Trillium Spa Bath</div>
+      </div>
+    </div>
+
+    <!-- Cottage cards -->
     <div class="cottages__row">
-      <div class="cottage-card reveal">
+      <div class="cottage-card reveal" data-lb="12">
         <img
           src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-North-Cottage.jpg"
           alt="North Cottage exterior at The Hillside Inn"
@@ -1002,7 +1253,7 @@ footer {
           <p class="cottage-card__spec">3 bedrooms &middot; 1 bath</p>
         </div>
       </div>
-      <div class="cottage-card reveal reveal--delay-1">
+      <div class="cottage-card reveal reveal--delay-1" data-lb="13">
         <img
           src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-South-Cottage.jpg"
           alt="South Cottage exterior at The Hillside Inn"
@@ -1015,11 +1266,85 @@ footer {
         </div>
       </div>
     </div>
+
+    <!-- Cottage interior sub-gallery -->
+    <div class="suite-strip" style="margin-top:3px">
+      <div class="suite-strip__thumb" data-lb="14">
+        <img
+          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/03/Hillside-Waterfront-Hotel-North-Cottage-View.jpg"
+          alt="North Cottage water view"
+          loading="lazy"
+        >
+        <div class="suite-strip__label">North Cottage View</div>
+      </div>
+      <div class="suite-strip__thumb" data-lb="15">
+        <img
+          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/03/Hillside-Waterfront-Hotel-North-Cottage-Living-Room.jpg"
+          alt="North Cottage living room"
+          loading="lazy"
+        >
+        <div class="suite-strip__label">North Cottage Living Room</div>
+      </div>
+      <div class="suite-strip__thumb" data-lb="16">
+        <img
+          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2025/10/Hillside-Waterfront-Hotel-South-Cottage-Living-Room-New-1024x865.jpg"
+          alt="South Cottage living room - 2025"
+          loading="lazy"
+        >
+        <div class="suite-strip__label">South Cottage Living Room</div>
+      </div>
+      <div class="suite-strip__thumb" data-lb="17">
+        <img
+          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2025/10/Hillside-Watefront-Hotel-South-Cottage-Kitchen.jpg"
+          alt="South Cottage kitchen - 2025"
+          loading="lazy"
+        >
+        <div class="suite-strip__label">South Cottage Kitchen</div>
+      </div>
+      <div class="suite-strip__thumb" data-lb="18">
+        <img
+          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/03/Hillside-Waterfront-Hotel-North-Cottage-Bedroom-New.jpg"
+          alt="North Cottage bedroom"
+          loading="lazy"
+        >
+        <div class="suite-strip__label">North Cottage Bedroom</div>
+      </div>
+      <div class="suite-strip__thumb" data-lb="19">
+        <img
+          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2025/10/Hillside-Waterfront-Hotel-South-Cottage-Bedroom-New.jpg"
+          alt="South Cottage bedroom - 2025"
+          loading="lazy"
+        >
+        <div class="suite-strip__label">South Cottage Bedroom</div>
+      </div>
+    </div>
+
+    <!-- Book footer -->
+    <div class="rooms__book-footer">
+      <p>Seven rooms. One <em>historic waterfront address.</em></p>
+      <a href="https://hillsideofdoorcounty.com" target="_blank" rel="noopener" style="display:inline-block;background:var(--gold);color:var(--ink);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:14px 28px;text-decoration:none;flex-shrink:0">Check Availability</a>
+    </div>
   </div>
 </section>
 
+<!-- ===================== PHOTO BAND 2 - Water Bar ===================== -->
+<div class="photo-band" aria-hidden="true">
+  <img
+    src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-Water-Bar-2.jpg"
+    alt="Eagle Harbor viewed from The Hillside Inn grounds"
+    loading="lazy"
+    style="object-position: center 40%"
+  >
+  <div class="photo-band__scrim">
+    <div class="photo-band__caption">
+      <strong>Eagle Harbor</strong>
+      The bay at your doorstep - lawn chairs, open water, and nothing in the way
+    </div>
+  </div>
+</div>
+
 <!-- ===================== PROPERTY ===================== -->
-<section id="property">
+<section id="property" style="padding-top:96px">
   <div class="wrap">
     <p class="section-label">The Grounds</p>
     <h2 class="section-title reveal">A property that rewards<br><em>time spent lingering</em></h2>
@@ -1027,39 +1352,39 @@ footer {
   </div>
   <div class="wrap" style="padding: 0 32px">
     <div class="property__mosaic reveal">
-      <div class="mosaic-cell mosaic-cell--tall">
+      <div class="mosaic-cell mosaic-cell--tall" data-lb="20">
         <img
           src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-Porch.jpg"
           alt="Wrap-around porch at The Hillside Inn overlooking the bay"
-          loading="lazy" width="500" height="700"
+          loading="lazy" width="500" height="840"
         >
       </div>
-      <div class="mosaic-cell">
+      <div class="mosaic-cell" data-lb="21">
         <img
           src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-Lawn-Chairs.jpg"
           alt="Lawn chairs at the waterfront edge of The Hillside Inn"
-          loading="lazy" width="500" height="280"
+          loading="lazy" width="500" height="320"
         >
       </div>
-      <div class="mosaic-cell">
+      <div class="mosaic-cell" data-lb="22">
         <img
           src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-Flowers-1.jpg"
           alt="Fresh flower arrangements at The Hillside Inn"
-          loading="lazy" width="500" height="280"
+          loading="lazy" width="500" height="320"
         >
       </div>
-      <div class="mosaic-cell">
+      <div class="mosaic-cell" data-lb="23">
         <img
           src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-Flowers-2.jpg"
           alt="Garden flowers at The Hillside Inn, Ephraim"
-          loading="lazy" width="500" height="280"
+          loading="lazy" width="500" height="320"
         >
       </div>
-      <div class="mosaic-cell">
+      <div class="mosaic-cell" data-lb="24">
         <img
           src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-Robe.jpg"
           alt="Luxury plush robes in a Hillside Inn suite"
-          loading="lazy" width="500" height="280"
+          loading="lazy" width="500" height="320"
         >
       </div>
     </div>
@@ -1122,7 +1447,7 @@ footer {
           <div class="timeline__item">
             <div class="timeline__year">1896</div>
             <div class="timeline__title">The Main Inn Is Built</div>
-            <p class="timeline__text">The property's main building is constructed, the structure that will eventually be listed on the National Register of Historic Places and still stands today.</p>
+            <p class="timeline__text">The property's main building is constructed - the structure that will eventually be listed on the National Register of Historic Places and still stands today.</p>
           </div>
           <div class="timeline__item">
             <div class="timeline__year">1901</div>
@@ -1143,14 +1468,14 @@ footer {
       </div>
       <div class="history__photos reveal reveal--delay-1">
         <img
-          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/03/Hillside-Waterfront-Hotel-History-Exterior.jpg"
+          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/03/Hillside-Waterfront-Hotel-Door-County-History-Exterior.jpg"
           alt="Historic exterior photograph of The Hillside Inn"
           loading="lazy" width="480" height="340"
           style="margin-bottom:4px"
         >
         <img
-          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/03/Hillside-Waterfront-Hotel-Door-County-History-1.jpg"
-          alt="Archival photo of The Hillside Hotel, Ephraim, Door County"
+          src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/01/Hillside-Waterfront-Hotel-Door-County-History.jpg"
+          alt="Archival photograph of The Hillside Hotel, Ephraim, Door County"
           loading="lazy" width="480" height="320"
           style="margin-bottom:4px"
         >
@@ -1163,6 +1488,22 @@ footer {
     </div>
   </div>
 </section>
+
+<!-- ===================== PHOTO BAND 3 - Best Rooms ===================== -->
+<div class="photo-band" style="height:62vh" aria-hidden="true">
+  <img
+    src="https://eadn-wc01-9022930.nxedge.io/wp-content/uploads/2024/03/Hillside-Waterfront-Hotel-Door-County-Best-Hotel-Rooms-REV.jpg"
+    alt="Luxury suite interior at The Hillside Inn, Ephraim"
+    loading="lazy"
+    style="object-position: center 30%"
+  >
+  <div class="photo-band__scrim">
+    <div class="photo-band__caption">
+      <strong>Suite Interiors</strong>
+      Boutique-hotel finishes in a 130-year-old waterfront building
+    </div>
+  </div>
+</div>
 
 <!-- ===================== OWNER ===================== -->
 <section id="diane" style="padding:96px 0">
@@ -1395,6 +1736,15 @@ footer {
   </div>
 </footer>
 
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lightbox__close" id="lb-close" aria-label="Close photo viewer">&times;</button>
+  <button class="lightbox__prev" id="lb-prev" aria-label="Previous photo">&#8249;</button>
+  <img class="lightbox__img" id="lb-img" src="" alt="">
+  <button class="lightbox__next" id="lb-next" aria-label="Next photo">&#8250;</button>
+  <div class="lightbox__caption" id="lb-caption"></div>
+</div>
+
 <!-- ===================== JS ===================== -->
 <script>
 (function(){
@@ -1407,13 +1757,69 @@ footer {
   window.addEventListener('scroll', onScroll, {passive:true});
 
   // scroll reveal (motion-safe only)
-  if(!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-  var observer = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){ e.target.classList.add('in'); observer.unobserve(e.target); }
-    });
-  }, {threshold:.14});
-  document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+  if(window.matchMedia('(prefers-reduced-motion: no-preference)').matches){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); observer.unobserve(e.target); }
+      });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+  }
+
+  // lightbox
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-caption');
+  var lbClose = document.getElementById('lb-close');
+  var lbPrev = document.getElementById('lb-prev');
+  var lbNext = document.getElementById('lb-next');
+
+  // Collect all lightbox-enabled images in DOM order
+  var lbItems = [];
+  document.querySelectorAll('[data-lb]').forEach(function(el){
+    var img = el.querySelector('img') || (el.tagName === 'IMG' ? el : null);
+    if(img){
+      lbItems.push({ src: img.src, alt: img.alt });
+    }
+  });
+
+  var current = 0;
+
+  function openLb(idx){
+    current = idx;
+    showLb(current);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  }
+
+  function showLb(idx){
+    lbImg.src = lbItems[idx].src;
+    lbImg.alt = lbItems[idx].alt;
+    lbCap.textContent = lbItems[idx].alt;
+  }
+
+  function closeLb(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-lb]').forEach(function(el, i){
+    el.addEventListener('click', function(){ openLb(i); });
+    el.style.cursor = 'zoom-in';
+  });
+
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  lbPrev.addEventListener('click', function(){ current = (current - 1 + lbItems.length) % lbItems.length; showLb(current); });
+  lbNext.addEventListener('click', function(){ current = (current + 1) % lbItems.length; showLb(current); });
+
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLb();
+    if(e.key === 'ArrowLeft'){ current = (current - 1 + lbItems.length) % lbItems.length; showLb(current); }
+    if(e.key === 'ArrowRight'){ current = (current + 1) % lbItems.length; showLb(current); }
+  });
 })();
 </script>
 </body>
