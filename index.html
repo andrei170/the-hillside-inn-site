@@ -459,7 +459,8 @@ section.alt { background: var(--sand); }
 }
 .suite-strip__thumb img {
   width: 100%; height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--bay-deep);
   transition: transform .5s var(--ease);
 }
 .suite-strip__thumb:hover img { transform: scale(1.06); }
@@ -544,7 +545,8 @@ section.alt { background: var(--sand); }
 .mosaic-cell { overflow: hidden; cursor: pointer; }
 .mosaic-cell img {
   width: 100%; height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--sand);
   transition: transform .5s var(--ease);
 }
 .mosaic-cell:hover img { transform: scale(1.04); }
